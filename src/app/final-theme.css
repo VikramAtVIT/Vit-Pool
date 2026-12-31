@@ -1,0 +1,1081 @@
+/* ==========================================================================
+   FINAL authoritative stylesheet (loaded last).
+   Fixes: docked sidebar, fully visible collapse button, and contrast across
+   every tab in both themes.
+   ========================================================================== */
+
+/* ----------------------------- 1. Docked sidebar ------------------------- */
+.app-shell[data-theme] .sidebar {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  right: auto !important;
+  width: 246px !important;
+  max-width: 246px !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-right: 1px solid var(--theme-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 22px 16px 16px !important;
+  z-index: 40 !important;
+  scrollbar-width: thin;
+}
+
+.app-shell[data-theme="dark"] .sidebar {
+  background: #1f2429 !important;
+}
+
+/* Slightly compact vertical rhythm so the sidebar fits a 720p viewport */
+.app-shell[data-theme] .sidebar .brand {
+  margin: 0 8px 16px !important;
+}
+
+.app-shell[data-theme] .sidebar .workspace-label {
+  margin: 0 8px 8px !important;
+}
+
+.app-shell[data-theme] .sidebar .side-label {
+  margin: 16px 8px 7px !important;
+}
+
+.app-shell[data-theme] .sidebar .nav-link {
+  height: 36px !important;
+}
+
+.app-shell[data-theme] .sidebar .campus-select {
+  padding: 8px 10px !important;
+}
+
+.app-shell[data-theme] .sidebar .mini-impact {
+  margin-bottom: 10px !important;
+}
+
+/* Main content + topbar line up flush with the docked 246px sidebar */
+.app-shell .main-content {
+  margin-left: 246px !important;
+  width: calc(100% - 246px) !important;
+  max-width: calc(100% - 246px) !important;
+}
+
+.app-shell .topbar {
+  left: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 12px !important;
+  width: calc(100% - 12px) !important;
+  max-width: calc(100% - 12px) !important;
+}
+
+/* --------------------------- 2. Sidebar collapse ------------------------- */
+.app-shell[data-theme] .sidebar .sidebar-collapse-button {
+  position: fixed !important;
+  left: 206px !important;
+  right: auto !important;
+  top: 21px !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  z-index: 45 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.app-shell[data-theme] .sidebar .sidebar-collapse-button:hover {
+  transform: none !important;
+}
+
+.app-shell.sidebar-is-collapsed .sidebar {
+  width: 78px !important;
+  max-width: 78px !important;
+  padding: 64px 12px 16px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.app-shell.sidebar-is-collapsed .sidebar .brand {
+  margin: 0 4px 16px !important;
+}
+
+.app-shell.sidebar-is-collapsed .sidebar .sidebar-collapse-button {
+  left: 24px !important;
+  right: auto !important;
+  top: 16px !important;
+  margin: 0 !important;
+}
+
+.app-shell.sidebar-is-collapsed .main-content {
+  margin-left: 78px !important;
+  width: calc(100% - 78px) !important;
+  max-width: calc(100% - 78px) !important;
+}
+
+.app-shell.sidebar-is-collapsed .topbar {
+  left: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 12px !important;
+  width: calc(100% - 12px) !important;
+  max-width: calc(100% - 12px) !important;
+}
+
+/* ------------------------------- 3. Mobile ------------------------------- */
+@media (max-width: 800px) {
+  .app-shell[data-theme] .sidebar,
+  .app-shell.sidebar-is-collapsed .sidebar {
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 246px !important;
+    max-width: 246px !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 22px 16px 16px !important;
+    border-radius: 0 !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.2s ease !important;
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  .app-shell[data-theme] .sidebar.sidebar-open,
+  .app-shell.sidebar-is-collapsed[data-theme] .sidebar.sidebar-open {
+    transform: translateX(0) !important;
+  }
+
+  .app-shell[data-theme] .sidebar .sidebar-collapse-button {
+    display: none !important;
+  }
+
+  .app-shell .main-content,
+  .app-shell.sidebar-is-collapsed .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .app-shell .topbar,
+  .app-shell.sidebar-is-collapsed .topbar {
+    left: 0 !important;
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+  }
+}
+
+/* ==========================================================================
+   4. Shared contrast fixes (both themes)
+   ========================================================================== */
+
+/* Map pins: keep dark ink on colored pins (generic span rules were washing them out) */
+.app-shell[data-theme] .main-content .cab-map-marker span {
+  color: #1c1917 !important;
+  -webkit-text-fill-color: #1c1917 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .campus-map-marker-pin {
+  background: #347e53 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .campus-map-marker-pin {
+  background: #72bd88 !important;
+  color: #0f2e1a !important;
+  -webkit-text-fill-color: #0f2e1a !important;
+}
+
+.app-shell[data-theme] .main-content .hub-map-marker > span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.app-shell[data-theme] .main-content .hub-map-marker .hub-count-badge {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.app-shell[data-theme] .main-content .hub-map-marker.hub-has-rides > span,
+.app-shell[data-theme] .main-content .hub-map-marker.hub-map-selected > span {
+  background: #287a54 !important;
+}
+
+.app-shell[data-theme] .main-content .hub-map-marker.hub-map-selected > span {
+  background: #b8323a !important;
+}
+
+/* Segmented controls */
+.app-shell[data-theme="dark"] .main-content .segmented-control {
+  background: #232a30 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .segmented-control button {
+  color: #b9c8d1 !important;
+  -webkit-text-fill-color: #b9c8d1 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .segmented-control button.segment-active {
+  background: #252b30 !important;
+  color: #9ed3ec !important;
+  -webkit-text-fill-color: #9ed3ec !important;
+}
+
+.app-shell[data-theme="light"] .main-content .segmented-control {
+  background: #eef3f8 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .segmented-control button {
+  color: #435161 !important;
+  -webkit-text-fill-color: #435161 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .segmented-control button.segment-active {
+  background: #ffffff !important;
+  color: #0f4a68 !important;
+  -webkit-text-fill-color: #0f4a68 !important;
+}
+
+/* Locality filter chips */
+.app-shell[data-theme="light"] .main-content .locality-filter button {
+  background: #ffffff !important;
+  border-color: #dbe5ee !important;
+  color: #435161 !important;
+  -webkit-text-fill-color: #435161 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .locality-filter button.locality-active {
+  background: #dceef8 !important;
+  border-color: #9ecbe2 !important;
+  color: #0f4a68 !important;
+  -webkit-text-fill-color: #0f4a68 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .locality-filter button {
+  background: #232a30 !important;
+  border-color: #3d4850 !important;
+  color: #b9c8d1 !important;
+  -webkit-text-fill-color: #b9c8d1 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .locality-filter button.locality-active {
+  background: #263d49 !important;
+  border-color: #3d4850 !important;
+  color: #9ed3ec !important;
+  -webkit-text-fill-color: #9ed3ec !important;
+}
+
+/* Accent-coloured text buttons: use a darker ink in light mode */
+.app-shell[data-theme="light"] .main-content :is(
+  .routine-foot button,
+  .rail-help button,
+  .text-button,
+  .safety-actions button,
+  .outline-button,
+  .show-more,
+  .rides-list-heading button,
+  .date-filter,
+  .modal-cancel,
+  .auth-switch button,
+  .demo-notice,
+  .onboarding-step > span,
+  .map-reset-btn
+) {
+  color: #0f4a68 !important;
+  -webkit-text-fill-color: #0f4a68 !important;
+}
+
+/* Footer */
+.app-shell[data-theme="light"] .main-content .page-footer {
+  color: #3c4a56 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .page-footer :is(span, button, a, b, strong) {
+  color: #3c4a56 !important;
+  -webkit-text-fill-color: #3c4a56 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .page-footer .footer-heart {
+  color: #b5522e !important;
+  -webkit-text-fill-color: #b5522e !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .page-footer {
+  color: #c7d1da !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .page-footer :is(span, button, a, b, strong) {
+  color: #c7d1da !important;
+  -webkit-text-fill-color: #c7d1da !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .page-footer .footer-heart {
+  color: #ff9e94 !important;
+  -webkit-text-fill-color: #ff9e94 !important;
+}
+
+/* Driver / user avatars */
+.app-shell[data-theme="light"] .main-content :is(.driver-avatar, .avatar).avatar-peach {
+  background: #fbede5 !important;
+  color: #7a3c24 !important;
+  -webkit-text-fill-color: #7a3c24 !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.driver-avatar, .avatar).avatar-mint {
+  background: #e5f2e9 !important;
+  color: #1f5c35 !important;
+  -webkit-text-fill-color: #1f5c35 !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.driver-avatar, .avatar).avatar-sky {
+  background: #e6eff6 !important;
+  color: #1a4f73 !important;
+  -webkit-text-fill-color: #1a4f73 !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.driver-avatar, .avatar).avatar-lavender {
+  background: #eee9f7 !important;
+  color: #4b3f7a !important;
+  -webkit-text-fill-color: #4b3f7a !important;
+}
+
+.app-shell[data-theme="dark"] .main-content :is(.driver-avatar, .avatar) {
+  background: #1b2020 !important;
+  color: #9ed3ec !important;
+  -webkit-text-fill-color: #9ed3ec !important;
+}
+
+/* My commute profile panel */
+.app-shell[data-theme="dark"] .main-content .profile-panel {
+  background: #1f2429 !important;
+  border-color: #3d4850 !important;
+  color: #ffffff !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .profile-panel h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .profile-panel p {
+  color: #c7d1da !important;
+  -webkit-text-fill-color: #c7d1da !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .profile-panel-icon {
+  background: #263d49 !important;
+  color: #9ed3ec !important;
+  -webkit-text-fill-color: #9ed3ec !important;
+}
+
+.app-shell[data-theme="light"] .main-content .profile-panel {
+  background: #ffffff !important;
+  border-color: #dfe7ef !important;
+  box-shadow: 0 10px 28px rgba(44, 79, 99, 0.1) !important;
+}
+
+.app-shell[data-theme="light"] .main-content .profile-panel h2 {
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+}
+
+.app-shell[data-theme="light"] .main-content .profile-panel p {
+  color: #4a5568 !important;
+  -webkit-text-fill-color: #4a5568 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .profile-panel-icon {
+  background: #dceef8 !important;
+  color: #0f4a68 !important;
+  -webkit-text-fill-color: #0f4a68 !important;
+}
+
+/* Deep amber text utilities (loading placeholders, warnings) */
+.app-shell[data-theme="dark"] .main-content :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) {
+  color: #f6cf8a !important;
+  -webkit-text-fill-color: #f6cf8a !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.text-amber-600, .text-amber-700, .text-amber-800) {
+  color: #8a4a08 !important;
+  -webkit-text-fill-color: #8a4a08 !important;
+}
+
+/* ==========================================================================
+   5. Cab share (Uber/Ola) + cab share alert banner
+   ========================================================================== */
+
+/* Sky-blue badges / LIVE pill / "Share my cab" button (both themes) */
+.app-shell[data-theme] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) .bg-sky-300 {
+  background: #9ed3ec !important;
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+  border-color: #56a5d1 !important;
+}
+
+.app-shell[data-theme] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) .bg-sky-300 :is(span, strong, b) {
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+}
+
+/* Amber gradient action buttons ("Join ride", "Broadcast Cab Share") */
+.app-shell[data-theme] .main-content :is(.cab-share-page, .cab-share-banner) :is(button, a).bg-gradient-to-r,
+.app-shell[data-theme] .main-content :is(.cab-share-page, .cab-share-banner) :is(button, a).bg-gradient-to-r :is(span, strong, b) {
+  color: #3a2603 !important;
+  -webkit-text-fill-color: #3a2603 !important;
+}
+
+/* ---- Light theme: turn dark green cards into clean light cards ---- */
+.app-shell[data-theme="light"] .main-content .cab-share-header {
+  background: linear-gradient(to right, #fff3e3, #e9f5fb 55%, #e6f7f0) !important;
+  border-color: #e0c39a !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) :is(.text-amber-100, .text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-400) {
+  color: #7a4508 !important;
+  -webkit-text-fill-color: #7a4508 !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) :is(.text-green-100, .text-green-200, .text-green-300, .text-green-400, .text-emerald-200, .text-emerald-300, .text-emerald-400) {
+  color: #22573f !important;
+  -webkit-text-fill-color: #22573f !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) :is(.text-white, .text-slate-950, .text-slate-900) {
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-header, .cab-share-page, .cab-share-banner) :is(.text-pink-200, .text-pink-300) {
+  color: #8a2646 !important;
+  -webkit-text-fill-color: #8a2646 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page :is(.text-red-200, .text-red-300, .text-red-400) {
+  color: #8a2a2a !important;
+  -webkit-text-fill-color: #8a2a2a !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-card {
+  background: #ffffff !important;
+  border-color: #dfe7ef !important;
+  box-shadow: 0 8px 24px rgba(44, 79, 99, 0.1) !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-card:hover {
+  background: #f7fafd !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-card :is([class~="bg-green-900/90"], [class~="bg-green-900/60"]) {
+  background: #eef5fa !important;
+  border-color: #d9e5ee !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-banner, .cab-share-card) strong[class~="bg-amber-950/60"],
+.app-shell[data-theme="light"] .main-content .cab-share-card strong[class~="bg-amber-950/90"] {
+  background: #fdf0dd !important;
+  color: #6b3d05 !important;
+  -webkit-text-fill-color: #6b3d05 !important;
+  border-color: #eccb9a !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-banner, .cab-share-page) :is(.bg-amber-400, .bg-yellow-400) {
+  background: #fcd34d !important;
+  color: #3a2603 !important;
+  -webkit-text-fill-color: #3a2603 !important;
+  border-color: #e0a92a !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.cab-share-banner, .cab-share-page) [class~="bg-pink-900/80"] {
+  background: #fde7ef !important;
+  color: #8a2646 !important;
+  -webkit-text-fill-color: #8a2646 !important;
+  border-color: #e3a9bd !important;
+}
+
+.app-shell[data-theme="dark"] .main-content :is(.cab-share-banner, .cab-share-page) [class~="bg-pink-900/80"] {
+  background: #4a1d33 !important;
+  color: #ffc9dc !important;
+  -webkit-text-fill-color: #ffc9dc !important;
+  border-color: #8a3f5f !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page label[class~="bg-pink-950/70"] {
+  background: #fdeef3 !important;
+  border-color: #e7b8c8 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page span[class~="bg-emerald-900"] {
+  background: #dff3e7 !important;
+  color: #1c5b3a !important;
+  -webkit-text-fill-color: #1c5b3a !important;
+  border-color: #a9d6bd !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page button[class~="bg-green-950/80"] {
+  background: #f1f6fa !important;
+  border-color: #d5e0ea !important;
+  color: #22573f !important;
+  -webkit-text-fill-color: #22573f !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page > div[class~="bg-green-950/80"] {
+  background: #ffffff !important;
+  border-color: #dfe7ef !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page [class~="bg-red-950/90"] {
+  background: #fdecec !important;
+  border-color: #efb5b5 !important;
+  color: #8a2a2a !important;
+  -webkit-text-fill-color: #8a2a2a !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page [class~="bg-emerald-950/90"] {
+  background: #e6f6ee !important;
+  border-color: #a9d6bd !important;
+  color: #1c5b3a !important;
+  -webkit-text-fill-color: #1c5b3a !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-card button[class~="bg-green-900"] {
+  background: #eef4f8 !important;
+  border-color: #d5e0ea !important;
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-card button[class~="bg-amber-900/70"] {
+  background: #fdf0dd !important;
+  border-color: #eccb9a !important;
+  color: #6b3d05 !important;
+  -webkit-text-fill-color: #6b3d05 !important;
+}
+
+/* WhatsApp button stays white-on-green in light mode */
+.app-shell[data-theme="light"] .main-content :is(.cab-share-banner, .cab-share-page) a[class~="bg-emerald-600"] {
+  background: #157a4a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Cab share alert surface in light mode */
+.app-shell[data-theme="light"] .main-content .cab-share-alert {
+  background: linear-gradient(115deg, #e8f4fb, #ffffff 58%, #eef7fc) !important;
+  border-color: #b9d7e8 !important;
+  color: #20252b !important;
+}
+
+/* "+ Share Mine" button inside the alert banner */
+.app-shell[data-theme="light"] .main-content :is(.cab-share-banner, .cab-share-alert) button[class~="bg-green-950/80"] {
+  background: #eef4f8 !important;
+  border-color: #cfdde8 !important;
+  color: #1c4a63 !important;
+  -webkit-text-fill-color: #1c4a63 !important;
+}
+
+/* ==========================================================================
+   6. Final audit fixes (empty states, placeholders, filter label)
+   ========================================================================== */
+
+.app-shell[data-theme="light"] .main-content .empty-state {
+  background: #ffffff !important;
+  border-color: #dbe5ee !important;
+  color: #3c4a56 !important;
+  -webkit-text-fill-color: #3c4a56 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .empty-state :is(span, p, small, button, a) {
+  color: #3c4a56 !important;
+  -webkit-text-fill-color: #3c4a56 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .empty-state {
+  background: #1f2429 !important;
+  border-color: #3d4850 !important;
+  color: #c7d1da !important;
+  -webkit-text-fill-color: #c7d1da !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .empty-state :is(span, p, small, button, a) {
+  color: #c7d1da !important;
+  -webkit-text-fill-color: #c7d1da !important;
+}
+
+.app-shell[data-theme="light"] .main-content :is(.text-amber-600, .text-amber-700, .text-amber-800) {
+  color: #6b3d05 !important;
+  -webkit-text-fill-color: #6b3d05 !important;
+}
+
+.app-shell[data-theme="light"] .main-content .cab-share-page label[class~="bg-pink-950/70"] :is(span, label, b, strong) {
+  color: #3c4a56 !important;
+  -webkit-text-fill-color: #3c4a56 !important;
+}
+
+.app-shell[data-theme="dark"] .main-content .cab-share-page label[class~="bg-pink-950/70"] :is(span, label, b, strong) {
+  color: #ffc9dc !important;
+  -webkit-text-fill-color: #ffc9dc !important;
+}
+
+/* ==========================================================================
+   7. Standalone feature pages (rides, bookings, leaderboard, safety, cab-share)
+   These legacy pages use fixed dark-green Tailwind utilities. Keep them on a
+   consistent, readable dark-emerald palette regardless of the html theme.
+   ========================================================================== */
+
+html[data-theme] body .standalone-page.min-h-screen {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(52, 211, 153, 0.1), transparent 24rem),
+    radial-gradient(circle at 12% 82%, rgba(251, 191, 36, 0.06), transparent 26rem),
+    #071c14 !important;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+}
+
+/* ---- Surfaces / panels ---- */
+.standalone-page :is(
+  .bg-green-950,
+  .bg-green-900,
+  .bg-green-800\/80,
+  [class~="bg-green-950/90"],
+  [class~="bg-green-950/80"],
+  [class~="bg-green-950/70"],
+  [class~="bg-green-950/60"],
+  [class~="bg-green-950/40"],
+  [class~="bg-green-900/95"],
+  [class~="bg-green-900/90"],
+  [class~="bg-green-900/80"],
+  [class~="bg-green-900/60"],
+  [class~="bg-green-900/40"],
+  [class~="bg-green-900/35"],
+  [class~="bg-green-900/30"],
+  [class~="bg-green-900/20"]
+) {
+  background: #0d2a20 !important;
+  border-color: #2a5c47 !important;
+  color: #f1f5f9 !important;
+}
+
+.standalone-page :is(.bg-white\/10) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #2a5c47 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Light-green / emerald filled buttons and badges */
+.standalone-page :is(.bg-green-800) {
+  background: #14532d !important;
+  border-color: #166534 !important;
+  color: #ecfdf5 !important;
+}
+.standalone-page :is(.bg-green-700) {
+  background: #166534 !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+}
+.standalone-page :is(.bg-green-600) {
+  background: #15803d !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+}
+.standalone-page :is(.bg-green-400, .bg-green-500) {
+  background: #34d399 !important;
+  border-color: #6ee7b7 !important;
+  color: #052e16 !important;
+}
+.standalone-page :is(.bg-emerald-500, .bg-emerald-600) {
+  background: #047857 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+.standalone-page :is(.bg-emerald-700) {
+  background: #065f46 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
+}
+.standalone-page :is(.bg-emerald-900, [class~="bg-emerald-950/90"], .bg-emerald-950) {
+  background: #063327 !important;
+  border-color: #047857 !important;
+  color: #d1fae5 !important;
+}
+
+/* Amber / yellow accents */
+.standalone-page :is(.bg-amber-400, .bg-amber-300, .bg-yellow-400) {
+  background: #fbbf24 !important;
+  border-color: #d97706 !important;
+  color: #2a1a00 !important;
+}
+.standalone-page :is([class~="bg-amber-400/20"]) {
+  background: rgba(251, 191, 36, 0.16) !important;
+  border-color: #b45309 !important;
+  color: #fde68a !important;
+}
+.standalone-page :is([class~="bg-amber-900/70"], .bg-amber-800) {
+  background: #4a2c07 !important;
+  border-color: #b45309 !important;
+  color: #fde68a !important;
+}
+.standalone-page :is([class~="bg-amber-950/90"], [class~="bg-amber-950/60"], [class~="bg-amber-950/40"]) {
+  background: #3b2408 !important;
+  border-color: #b45309 !important;
+  color: #fde68a !important;
+}
+.standalone-page :is([class~="bg-yellow-900/30"]) {
+  background: #3a2c08 !important;
+  border-color: #a16207 !important;
+  color: #fde68a !important;
+}
+.standalone-page :is([class~="bg-orange-900/20"]) {
+  background: #3a1a08 !important;
+  border-color: #c2410c !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sky accents (LIVE pill, Share my cab, service badges) */
+.standalone-page :is(.bg-sky-300) {
+  background: #9ed3ec !important;
+  border-color: #56a5d1 !important;
+  color: #0b1220 !important;
+  -webkit-text-fill-color: #0b1220 !important;
+}
+.standalone-page :is(.bg-sky-200) {
+  background: #bfe3f4 !important;
+  border-color: #56a5d1 !important;
+  color: #0b1220 !important;
+  -webkit-text-fill-color: #0b1220 !important;
+}
+
+/* Red / pink panels and badges */
+.standalone-page :is([class~="bg-red-900/30"]) {
+  background: #3b1414 !important;
+  border-color: #b91c1c !important;
+  color: #fecaca !important;
+}
+.standalone-page :is(.bg-red-900, .bg-red-700, [class~="bg-red-950/90"], [class~="bg-red-950/80"], .bg-red-950) {
+  background: #450a0a !important;
+  border-color: #b91c1c !important;
+  color: #fecaca !important;
+}
+.standalone-page :is(.bg-red-600, .bg-red-500) {
+  background: #b91c1c !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+.standalone-page :is([class~="bg-pink-900/80"], [class~="bg-pink-900/60"]) {
+  background: #5b1238 !important;
+  border-color: #be185d !important;
+  color: #fbcfe8 !important;
+}
+.standalone-page :is([class~="bg-pink-950/70"], [class~="bg-pink-950/50"], [class~="bg-pink-950/30"], .bg-pink-950) {
+  background: #3b0d25 !important;
+  border-color: #9d174d !important;
+  color: #fbcfe8 !important;
+}
+
+/* Blue / gray accents */
+.standalone-page :is([class~="bg-blue-900/70"], [class~="bg-blue-900/30"], [class~="bg-blue-950/60"], .bg-blue-900, .bg-blue-800) {
+  background: #102a4a !important;
+  border-color: #1d4ed8 !important;
+  color: #dbeafe !important;
+}
+.standalone-page :is([class~="bg-gray-900/30"], [class~="bg-gray-800/30"]) {
+  background: #1f2937 !important;
+  border-color: #4b5563 !important;
+  color: #f1f5f9 !important;
+}
+
+/* ---- Text utilities ---- */
+.standalone-page :is(.text-white) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.standalone-page :is(.text-green-100, .text-emerald-100, .text-green-200) {
+  color: #d1fae5 !important;
+  -webkit-text-fill-color: #d1fae5 !important;
+}
+.standalone-page :is(.text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-emerald-200, .text-emerald-300, .text-emerald-400) {
+  color: #a7f3d0 !important;
+  -webkit-text-fill-color: #a7f3d0 !important;
+}
+.standalone-page :is(.text-amber-100, [class~="text-amber-100/90"], .text-amber-200, .text-amber-300, .text-amber-400, [class~="text-amber-400/90"], .text-yellow-400) {
+  color: #fde68a !important;
+  -webkit-text-fill-color: #fde68a !important;
+}
+.standalone-page :is(.text-red-200) {
+  color: #fecaca !important;
+  -webkit-text-fill-color: #fecaca !important;
+}
+.standalone-page :is(.text-red-300, .text-red-400) {
+  color: #fca5a5 !important;
+  -webkit-text-fill-color: #fca5a5 !important;
+}
+.standalone-page :is(.text-pink-200, .text-pink-300) {
+  color: #fbcfe8 !important;
+  -webkit-text-fill-color: #fbcfe8 !important;
+}
+.standalone-page :is(.text-blue-200, .text-blue-300, .text-blue-400) {
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+}
+.standalone-page :is(.text-gray-400) {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+.standalone-page :is(.text-amber-950) {
+  color: #2a1a00 !important;
+  -webkit-text-fill-color: #2a1a00 !important;
+}
+.standalone-page :is(.text-green-950, .text-emerald-950) {
+  color: #052e16 !important;
+  -webkit-text-fill-color: #052e16 !important;
+}
+.standalone-page :is(.text-slate-950, .text-slate-900) {
+  color: #0b1220 !important;
+  -webkit-text-fill-color: #0b1220 !important;
+}
+
+/* ---- Borders ---- */
+.standalone-page :is(
+  .border-green-300, .border-green-400, [class~="border-green-400/80"],
+  .border-green-600, .border-green-700, [class~="border-green-700/80"],
+  .border-green-800, [class~="border-green-800/40"], [class~="border-green-800/50"],
+  [class~="border-green-800/60"], [class~="border-green-800/70"], [class~="border-green-800/80"],
+  .border-emerald-500, .border-emerald-600, .border-emerald-700
+) {
+  border-color: #2a5c47 !important;
+}
+.standalone-page :is(.border-amber-300, .border-amber-400, [class~="border-amber-400/40"], [class~="border-amber-400/80"], [class~="border-amber-500/40"], [class~="border-amber-600/50"], .border-amber-700, [class~="border-amber-700/50"], .border-yellow-700) {
+  border-color: #b45309 !important;
+}
+.standalone-page :is(.border-red-300, .border-red-500, .border-red-700, .border-red-800, .border-pink-700, [class~="border-pink-700/80"], .border-pink-800, [class~="border-pink-900/50"]) {
+  border-color: #b91c1c !important;
+}
+.standalone-page :is(.border-blue-700, .border-blue-800) {
+  border-color: #1d4ed8 !important;
+}
+.standalone-page :is(.border-gray-600, .border-gray-700) {
+  border-color: #4b5563 !important;
+}
+.standalone-page :is(.border-orange-800) {
+  border-color: #c2410c !important;
+}
+
+/* ---- Gradients used by these pages ---- */
+.standalone-page :is(.bg-gradient-to-r) {
+  background-image: linear-gradient(90deg, #0f3d2c, #0a3a2a) !important;
+  color: #f8fafc !important;
+}
+.standalone-page :is(.bg-gradient-to-r.from-green-800) {
+  background-image: linear-gradient(90deg, #0f3d2c, #065f46) !important;
+}
+.standalone-page :is(.bg-gradient-to-r.from-green-400) {
+  background-image: linear-gradient(90deg, #34d399, #10b981) !important;
+  color: #052e16 !important;
+  -webkit-text-fill-color: #052e16 !important;
+}
+.standalone-page :is(.bg-gradient-to-r.from-amber-400) {
+  background-image: linear-gradient(90deg, #fbbf24, #facc15) !important;
+  color: #2a1a00 !important;
+  -webkit-text-fill-color: #2a1a00 !important;
+  border-color: #d97706 !important;
+}
+.standalone-page :is(.bg-gradient-to-r.from-green-400) :is(span, strong, b),
+.standalone-page :is(.bg-gradient-to-r.from-amber-400) :is(span, strong, b) {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+.standalone-page :is(.bg-gradient-to-br) {
+  background-image: linear-gradient(135deg, #166534, #065f46) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.standalone-page :is(.bg-gradient-to-r.from-amber-950\/40, .bg-gradient-to-r.from-amber-500\/20) {
+  background-image: linear-gradient(110deg, #3b2408, #152b22 55%, #0b2a20) !important;
+}
+
+/* ---- Cab share module & banner on standalone pages ---- */
+.standalone-page .cab-share-header {
+  background: linear-gradient(110deg, #3b2408, #0d2a20 55%, #0a3024) !important;
+  border-color: #b45309 !important;
+  color: #f8fafc !important;
+}
+.standalone-page .cab-share-card {
+  background: #0d2a20 !important;
+  border-color: #2a5c47 !important;
+  color: #f1f5f9 !important;
+}
+.standalone-page .cab-share-card:hover {
+  background: #123326 !important;
+}
+.standalone-page .cab-share-banner .cab-share-alert {
+  background:
+    linear-gradient(110deg, #3b2408, #152b22 55%, #0b2a20) !important;
+  border-color: #d97706 !important;
+  color: #f8fafc !important;
+}
+.standalone-page .cab-share-banner .cab-share-empty-alert {
+  background: linear-gradient(110deg, #102a20, #0c2e22) !important;
+  border-color: #2a5c47 !important;
+  color: #f8fafc !important;
+}
+
+/* The "Share my cab" button carries inline styles; keep dark ink on sky */
+.standalone-page .cab-share-header button.bg-sky-300 {
+  background: #9ed3ec !important;
+  border-color: #56a5d1 !important;
+  color: #20252b !important;
+  -webkit-text-fill-color: #20252b !important;
+}
+.standalone-page .cab-share-header button.bg-sky-300 :is(span, strong, b) {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* ---- Inputs ---- */
+.standalone-page :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: #082018 !important;
+  border-color: #2a5c47 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+.standalone-page :is(input:not([type="checkbox"]):not([type="radio"]), textarea)::placeholder {
+  color: #9fc0b0 !important;
+  -webkit-text-fill-color: #9fc0b0 !important;
+  opacity: 1;
+}
+.standalone-page select option {
+  background: #082018 !important;
+  color: #f8fafc !important;
+}
+
+/* Map locality markers (inline background colors) */
+.standalone-page .locality-marker > div {
+  background: #075985 !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Leaflet chrome (zoom buttons + attribution) */
+.standalone-page .leaflet-control-zoom a,
+.standalone-page .leaflet-bar a {
+  background: #0d2a20 !important;
+  border-color: #2a5c47 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+.standalone-page .leaflet-control-zoom a:hover,
+.standalone-page .leaflet-bar a:hover {
+  background: #14532d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.standalone-page .leaflet-control-attribution {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+.standalone-page .leaflet-control-attribution :is(a, span) {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* ==========================================================================
+   8. Landing page (home) light-mode readability
+   The homepage uses its own light/dark token set. Keep its secondary text
+   readable on the cream / white surfaces in light mode.
+   ========================================================================== */
+.landing-shell.landing-light {
+  --landing-muted: #566a60;
+}
+
+.landing-shell.landing-light :is(
+  .landing-map-label,
+  .landing-location-card small,
+  .landing-seat-card small,
+  .landing-car-meta small,
+  .landing-proof small,
+  .stat-strip-heading small,
+  .feature-card-number
+) {
+  color: #5e7268 !important;
+  -webkit-text-fill-color: #5e7268 !important;
+}
+
+.landing-shell.landing-light .feature-amber .feature-card-eyebrow {
+  color: #8a5a15 !important;
+  -webkit-text-fill-color: #8a5a15 !important;
+}
+
+.landing-shell.landing-light .feature-blue .feature-card-eyebrow {
+  color: #416b81 !important;
+  -webkit-text-fill-color: #416b81 !important;
+}
+
+.landing-shell.landing-light .landing-brand b {
+  color: #b45309 !important;
+  -webkit-text-fill-color: #b45309 !important;
+}
+
+/* In dark mode the primary buttons use the light mint accent as background,
+   so their labels/icons need dark ink instead of white. */
+.landing-shell.landing-dark :is(
+  .landing-primary,
+  .landing-nav-cta,
+  .landing-safety-button
+) {
+  color: #102d21 !important;
+  -webkit-text-fill-color: #102d21 !important;
+}
+
+/* ==========================================================================
+   9. Enhanced focus states & micro-interactions (both themes)
+   ========================================================================== */
+
+/* Focus-visible for collapse button when collapsed */
+.app-shell.sidebar-is-collapsed .sidebar .sidebar-collapse-button:focus-visible {
+  outline: 2px solid #9ed3ec !important;
+  outline-offset: 2px !important;
+}
+
+/* Subtle sidebar hover + focus highlight */
+.app-shell[data-theme] .sidebar .nav-link:focus-visible,
+.app-shell[data-theme] .sidebar .nav-link:hover {
+  background: #f8fafc !important;
+  border-radius: 6px !important;
+}
+
+/* Smoother transitions for interactive elements */
+.app-shell[data-theme] .nav-link,
+.app-shell[data-theme] .button,
+.app-shell[data-theme] .badge,
+.app-shell[data-theme] .tag {
+  transition: background 150ms ease, color 150ms ease, -webkit-text-fill-color 150ms ease;
+  -webkit-transition: background 150ms ease, color 150ms ease, -webkit-text-fill-color 150ms ease;
+}
+
+.app-shell[data-theme] .nav-link:focus-visible,
+.app-shell[data-theme] .sidebar-collapse-button:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px !important;
+}
+
+.app-shell[data-theme="light"] .nav-link:focus-visible,
+.app-shell[data-theme="light"] .sidebar-collapse-button:focus-visible {
+  outline-color: #0f4a68 !important;
+}
+
+.app-shell[data-theme="dark"] .nav-link:focus-visible,
+.app-shell[data-theme="dark"] .sidebar-collapse-button:focus-visible {
+  outline-color: #9ed3ec !important;
+}
+

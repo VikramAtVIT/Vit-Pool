@@ -1,0 +1,186 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  DRIVER
+  RIDER
+  BOTH
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum VehicleType {
+  CAR
+  BIKE
+}
+
+enum RideStatus {
+  OPEN
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum BookingStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+enum SafetyEventType {
+  SOS
+  CHECK_IN
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  password     String
+  role         Role      @default(RIDER)
+  gender       Gender    @default(PREFER_NOT_TO_SAY)
+  phone        String?
+  avatarUrl    String?
+  greenPoints  Int       @default(0)
+  co2Saved     Float     @default(0) // kg of CO2 saved
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  vehicles     Vehicle[]
+  ridesOffered Ride[]      @relation("DriverRides")
+  bookings     Booking[]   @relation("RiderBookings")
+  sentMessages Message[]   @relation("SentMessages")
+  commuteRoutes Route[]
+  safetyEvents SafetyEvent[]
+}
+
+model Route {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  originLocality  String
+  originLat       Float?
+  originLng       Float?
+  destinationName String   @default("VIT Pune, Bibwewadi")
+  departureTime   String
+  returnTime      String
+  daysOfWeek      String[]
+  dailyCost       Float    @default(100)
+  averageWait     Int      @default(20)
+  waitingPoint    String?
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Vehicle {
+  id          String      @id @default(cuid())
+  userId      String
+  type        VehicleType
+  make        String      // e.g., "Honda"
+  model       String      // e.g., "City"
+  color       String
+  plateNumber String      @unique
+  totalSeats  Int
+  createdAt   DateTime    @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rides       Ride[]
+}
+
+model Ride {
+  id               String     @id @default(cuid())
+  driverId         String
+  vehicleId        String
+  pickupLocality   String     // e.g., "Kothrud"
+  pickupLat        Float
+  pickupLng        Float
+  pickupAddress    String     // human-readable address
+  destinationName  String     @default("VIT Pune, Bibwewadi")
+  destinationLat   Float      @default(18.4635)
+  destinationLng   Float      @default(73.8606)
+  departureTime    DateTime
+  availableSeats   Int
+  totalSeats       Int
+  fuelContribution Float      // INR per person
+  femaleOnly       Boolean    @default(false)
+  notes            String?
+  status           RideStatus @default(OPEN)
+  distanceKm       Float      @default(0)
+  gateSlot         String?
+  seedKey          String?    @unique
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  driver           User       @relation("DriverRides", fields: [driverId], references: [id])
+  vehicle          Vehicle    @relation(fields: [vehicleId], references: [id])
+  bookings         Booking[]
+  messages         Message[]
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  riderId     String
+  rideId      String
+  status      BookingStatus @default(PENDING)
+  seatsBooked Int           @default(1)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  rider       User          @relation("RiderBookings", fields: [riderId], references: [id])
+  ride        Ride          @relation(fields: [rideId], references: [id])
+
+  @@unique([riderId, rideId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  rideId    String
+  senderId  String
+  content   String
+  createdAt DateTime @default(now())
+
+  ride      Ride     @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  sender    User     @relation("SentMessages", fields: [senderId], references: [id])
+}
+
+model SafetyEvent {
+  id        String          @id @default(cuid())
+  userId    String
+  rideId    String?
+  type      SafetyEventType
+  message   String?
+  createdAt DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PilotMetric {
+  id                       String   @id @default(cuid())
+  date                     DateTime @unique
+  ridesOffered             Int      @default(0)
+  pooledSeats              Int      @default(0)
+  averageWaitMinutes       Float    @default(20)
+  seatFillRate             Float    @default(0)
+  estimatedSavingsPerRider Float    @default(0)
+  singleOccupancyReduced   Int      @default(0)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}

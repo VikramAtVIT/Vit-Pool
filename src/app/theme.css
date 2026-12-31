@@ -1,0 +1,1143 @@
+.app-shell[data-theme="light"] {
+  --theme-bg: #f4f7f2;
+  --theme-surface: #fffefa;
+  --theme-raised: #ffffff;
+  --theme-border: #dde7dd;
+  --theme-text: #173429;
+  --theme-muted: #66796f;
+  --theme-accent: #287a54;
+  --theme-accent-strong: #1f6545;
+  --theme-accent-soft: #eaf4e9;
+  --theme-soft-surface: #edf2ea;
+  --theme-secondary: #f59e0b;
+  --theme-secondary-soft: #fff1cf;
+  --theme-danger: #b94a43;
+  --theme-shadow: #17342912;
+}
+
+.app-shell[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg: #101912;
+  --theme-surface: #18251d;
+  --theme-raised: #213127;
+  --theme-border: #33473a;
+  --theme-text: #eff7ef;
+  --theme-muted: #adc1b3;
+  --theme-accent: #83d49a;
+  --theme-accent-strong: #a5e2b4;
+  --theme-accent-soft: #263b2d;
+  --theme-soft-surface: #1d2d23;
+  --theme-secondary: #f6b84a;
+  --theme-secondary-soft: #4a3d22;
+  --theme-danger: #ff8c82;
+  --theme-shadow: #00000066;
+}
+
+.app-shell[data-theme] {
+  min-height: 100vh;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert {
+  color: var(--theme-text);
+  background: linear-gradient(110deg, #fff2d3 0%, #fffaf0 52%, #edf6ee 100%);
+  border-color: #c99a43;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert .text-white,
+.app-shell[data-theme="light"] .cab-share-empty-alert .text-white {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme="light"] .cab-share-alert :is(.text-amber-100\/90, .text-amber-200, .text-amber-300, .text-amber-400, .text-amber-400\/80) {
+  color: #69491f;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert .text-green-300 {
+  color: #365d43;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert .text-emerald-300 {
+  color: #356146;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert strong.text-white {
+  background: #fff1d8;
+  border-color: #dfc184;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert [class~="bg-green-950/80"] {
+  background: #e8f1e9;
+  border-color: #c8d9c9;
+  color: #315d3b;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert [class~="bg-emerald-950"] {
+  background: #e8f3e9;
+  border-color: #b7d5bb;
+  color: #315d3b;
+}
+
+.app-shell[data-theme="light"] .cab-share-alert [class~="bg-red-950/80"] {
+  background: #fff0ee;
+  border-color: #e6b6b1;
+  color: #843a35;
+}
+
+.app-shell[data-theme="light"] .cab-share-empty-alert {
+  color: var(--theme-text);
+  background: linear-gradient(110deg, #f3efeb 0%, #fffdfa 58%, #edf5ee 100%);
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme="light"] .cab-share-empty-alert .text-green-300 {
+  color: #365d43;
+}
+
+.app-shell[data-theme="dark"] :is(
+  h1, h2, h3, h4, h5, h6, p, span, small, label, strong, b, em, li,
+  dt, dd, legend, th, td, caption, figcaption, blockquote, code, pre, time
+) {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+.app-shell[data-theme="dark"] select option {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+}
+
+.app-shell[data-theme] :is(
+  .sidebar, .topbar, .campus-select, .profile-button, .search-panel, .route-map-card,
+  .ride-card, .rail-card, .tracked-ride-card, .live-ride-panel, .live-message-form input,
+  .modal-card, .empty-panel, .safety-feature, .emergency-contacts, .impact-number-card,
+  .baseline-card, .form-label input, .form-label select
+) {
+  color: var(--theme-text);
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme] :is(
+  .welcome-row h1, .subpage-heading h1, .section-heading h2, .ride-route-line h3,
+  .rail-card-heading h3, .safety-card h3, .modal-card h2, .empty-panel h2,
+  .safety-feature h2, .emergency-contacts h2, .baseline-card h2, .profile-panel h2,
+  .tracked-ride-top h2, .brand, .campus-select strong, .routine-points b, .ride-meta b,
+  .mini-impact strong, .profile-button b
+) {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme] :is(.welcome-row h1 span, .subpage-heading h1 span, .brand-accent) {
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] :is(
+  .workspace-label, .side-label, .section-kicker, .eyebrow, .map-heading, .safety-top > span,
+  .impact-card-top > span, .impact-number-card > span, .strip-intro > div:nth-child(2) > span,
+  .page-subtitle, .subpage-heading > p, .mini-impact p, .breadcrumbs, .breadcrumbs span,
+  .ride-route-line span, .ride-meta, .seats-left, .routine-points span, .routine-foot span,
+  .safety-card > p, .impact-card > p, .tracked-ride-top p, .live-message, .modal-intro,
+  .form-label, .onboarding-step p, .page-footer, .baseline-row, .impact-number-card > small,
+  .profile-button small, .map-copy > p
+) {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme] :is(
+  .main-content, .topbar, .sidebar, .campus-select, .mini-impact, .profile-button,
+  .search-panel, .route-map-card, .ride-card, .rail-card, .tracked-ride-card,
+  .live-ride-panel, .live-message-form input, .modal-card, .empty-panel,
+  .safety-feature, .emergency-contacts, .impact-number-card, .baseline-card,
+  .page-footer, .profile-panel, .onboarding-step
+) {
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme] :is(.mini-impact, .live-ride-panel, .live-message-form input, .modal-close) {
+  background: var(--theme-raised);
+}
+
+.app-shell[data-theme] .topbar {
+  background-color: color-mix(in srgb, var(--theme-surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.app-shell[data-theme] :is(.campus-select, .nav-count, .search-panel, .route-map-card, .ride-card, .rail-card, .tracked-ride-card, .modal-card, .empty-panel, .safety-feature, .emergency-contacts, .impact-number-card, .baseline-card, .live-ride-panel, .profile-panel) {
+  box-shadow: 0 3px 14px var(--theme-shadow);
+}
+
+.app-shell[data-theme] :is(.nav-link, .profile-button, .plain-icon, .icon-button, .topbar-profile, .text-button, .date-filter, .filter-button, .locality-filter button, .rides-list-heading button, .show-more, .routine-foot button, .rail-help button, .modal-cancel, .auth-switch button) {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme] :is(.nav-active, .nav-active svg) {
+  color: var(--theme-accent);
+  background-color: var(--theme-accent-soft);
+}
+
+.app-shell[data-theme] :is(
+  .brand-accent, .brand-mark, .campus-icon, .text-button > svg:first-child,
+  .map-destination, .map-copy > p b, .routine-foot button, .impact-card-top .impact-leaf,
+  .impact-goal span:last-child, .rail-help svg, .rail-help button, .onboarding-step > span,
+  .auth-switch button, .modal-eyebrow, .empty-icon, .profile-panel-icon, .impact-number-icon
+) {
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] :is(
+  .brand-mark, .campus-icon, .nav-count, .strip-icon, .impact-leaf, .impact-number-icon,
+  .empty-icon, .profile-panel-icon, .feature-icon, .map-node, .impact-progress
+) {
+  background-color: var(--theme-accent-soft);
+}
+
+.app-shell[data-theme] :is(.primary-button, .live-message-form button) {
+  background: var(--theme-accent);
+  color: var(--theme-bg);
+  box-shadow: none;
+}
+
+.app-shell[data-theme] :is(.primary-button, .live-message-form button):hover {
+  background: var(--theme-accent-strong);
+  color: var(--theme-bg);
+}
+
+.app-shell[data-theme] .seat-button {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] .seat-button:hover {
+  background: var(--theme-accent);
+  color: var(--theme-bg);
+}
+
+.app-shell[data-theme] .seat-requested {
+  background: var(--theme-soft-surface);
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme] :is(.impact-strip, .safety-card, .impact-large-card) {
+  color: var(--theme-text);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme] :is(.impact-strip .strip-stat > b, .strip-intro strong, .impact-large-card > strong) {
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] :is(.locality-filter .locality-active, .safety-actions button, .outline-button, .live-action, .feature-status) {
+  border-color: var(--theme-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] :is(.match-badge, .trip-status, .status-pending, .women-badge) {
+  border-color: var(--theme-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] .status-active,
+.app-shell[data-theme] .status-accepted {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] .ride-card:hover {
+  border-color: var(--theme-accent);
+  box-shadow: 0 5px 20px var(--theme-shadow);
+}
+
+.app-shell[data-theme] .route-arrow,
+.app-shell[data-theme] .segmented-control,
+.app-shell[data-theme] .icon-button:hover,
+.app-shell[data-theme] .plain-icon:hover {
+  background: var(--theme-soft-surface);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme] :is(.segment-active, .segmented-control .segment-active) {
+  color: var(--theme-accent);
+  background: var(--theme-raised);
+}
+
+.app-shell[data-theme] :is(.form-label input, .form-label select, .live-message-form input) {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme] :is(.form-label input:focus, .form-label select:focus, .live-message-form input:focus) {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 2px var(--theme-accent-soft);
+}
+
+.app-shell[data-theme] .form-error {
+  border: 1px solid #c43b4040;
+  background: #c43b4012;
+}
+
+.app-shell[data-theme] .sos-button {
+  background: #bd3b3f;
+  color: #fff;
+}
+
+.app-shell[data-theme] .toast {
+  background: var(--theme-raised);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 8px 26px var(--theme-shadow);
+}
+
+.app-shell[data-theme] :is(.breadcrumbs svg, .topbar-profile > svg, .profile-button > svg) {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme="dark"] .avatar-lavender,
+.app-shell[data-theme="dark"] .avatar-peach,
+.app-shell[data-theme="dark"] .avatar-mint,
+.app-shell[data-theme="dark"] .avatar-sky {
+  background: #1b2020;
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] .avatar {
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] :is(.sidebar, .topbar, .campus-select, .profile-button, .search-panel, .route-map-card, .ride-card, .rail-card, .tracked-ride-card, .live-ride-panel, .modal-card, .empty-panel, .safety-feature, .emergency-contacts, .impact-number-card, .baseline-card, .form-label input, .form-label select, .mini-impact) {
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme="dark"] .map-visual {
+  background: #35342f;
+}
+
+.app-shell[data-theme="dark"] .map-visual:before,
+.app-shell[data-theme="dark"] .map-visual:after {
+  background: #44433c;
+}
+
+.app-shell[data-theme="dark"] .map-grid {
+  background-image: linear-gradient(28deg, transparent 47%, #5b5951 48%, #5b5951 50%, transparent 51%), linear-gradient(112deg, transparent 43%, #5b5951 44%, #5b5951 46%, transparent 47%), linear-gradient(160deg, transparent 53%, #5b5951 54%, #5b5951 56%, transparent 57%);
+}
+
+.app-shell[data-theme="dark"] .map-roads path {
+  stroke: #706d64;
+}
+
+.app-shell[data-theme="dark"] .map-destination {
+  border-color: var(--theme-border);
+}
+
+.app-shell[data-theme="dark"] .map-destination span,
+.app-shell[data-theme="dark"] .map-destination b,
+.app-shell[data-theme="dark"] .map-label {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme="dark"] .filter-button {
+  background: var(--theme-soft-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme="dark"] :is(.date-filter, .locality-filter button:not(.locality-active)) {
+  background: var(--theme-soft-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme="dark"] .segmented-control button:not(.segment-active) {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme="dark"] .filter-button i {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] .rides-list-heading b {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] [class~="bg-amber-400"][class~="text-amber-950"] {
+  background: var(--theme-soft-surface);
+  color: var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] .women-badge {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent) !important;
+}
+
+.app-shell[data-theme="dark"] .women-badge svg {
+  color: var(--theme-accent) !important;
+}
+
+.app-shell[data-theme="dark"] .demo-badge {
+  background: var(--theme-soft-surface);
+  color: var(--theme-muted) !important;
+}
+
+.app-shell[data-theme="dark"] .campus-map-marker-pin {
+  background: #72bd88;
+}
+
+.app-shell[data-theme] .impact-strip {
+  background: linear-gradient(110deg, var(--theme-accent-soft), var(--theme-secondary-soft));
+}
+
+.app-shell[data-theme] .create-button,
+.app-shell[data-theme] .seat-button {
+  background: var(--theme-accent);
+  color: #fff;
+}
+
+.app-shell[data-theme="dark"] .create-button,
+.app-shell[data-theme="dark"] .seat-button {
+  background: var(--theme-accent);
+  color: #102016;
+}
+
+.app-shell[data-theme] .cab-share-alert,
+.app-shell[data-theme] .cab-share-empty-alert {
+  border-color: var(--theme-secondary);
+}
+
+.app-shell[data-theme="dark"] .brand-mark,
+.app-shell[data-theme="dark"] .campus-icon,
+.app-shell[data-theme="dark"] .strip-icon,
+.app-shell[data-theme="dark"] .impact-leaf,
+.app-shell[data-theme="dark"] .safety-icon {
+  color: #102016;
+}
+
+.app-shell[data-theme="dark"] .leaflet-control-zoom a {
+  border-color: var(--theme-border) !important;
+  background: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] .leaflet-control-attribution {
+  background: rgb(36 35 33 / 90%);
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme="dark"] .leaflet-control-attribution a {
+  color: var(--theme-accent) !important;
+}
+
+.app-shell[data-theme="dark"] .pune-map {
+  filter: saturate(.72);
+}
+
+.app-shell[data-theme] :focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle {
+  color: var(--theme-accent);
+}
+
+.private-ride-badge {
+  color: var(--theme-accent) !important;
+  font-size: 7px;
+}
+
+.app-shell[data-theme="dark"] .private-ride-badge {
+  color: var(--theme-accent) !important;
+}
+
+@media (max-width: 650px) {
+  .private-ride-badge {
+    display: none !important;
+  }
+}
+
+/* Remove any viewport-edge/top-border artifacts */
+html,
+body,
+.app-shell,
+.app-shell[data-theme],
+.app-shell[data-theme] .sidebar,
+.app-shell[data-theme] .topbar,
+.app-shell[data-theme] .main-content {
+  border-top: 0 !important;
+  box-shadow: none;
+}
+
+.app-shell[data-theme] {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.app-shell[data-theme] .topbar {
+  margin-top: 12px;
+}
+
+@media (max-width: 800px) {
+  .app-shell[data-theme] .topbar {
+    margin-top: 8px;
+  }
+}
+
+/* Improved glass top bar */
+.app-shell[data-theme] .topbar :is(span, small, b, strong, p) {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme] .topbar .breadcrumbs,
+.app-shell[data-theme] .topbar .breadcrumbs span {
+  color: var(--theme-muted);
+}
+
+.app-shell[data-theme] .topbar .icon-button,
+.app-shell[data-theme] .topbar .topbar-profile {
+  color: var(--theme-text);
+}
+
+.app-shell[data-theme] .topbar .icon-button svg,
+.app-shell[data-theme] .topbar .topbar-profile svg {
+  color: var(--theme-accent);
+}
+
+
+.app-shell[data-theme] .topbar {
+  height: 68px;
+  margin-left: 246px;
+  margin-right: 12px;
+  margin-top: 12px;
+  border: 1px solid rgba(221, 231, 221, 0.72);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 10px 30px var(--theme-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.app-shell[data-theme="dark"] .topbar {
+  border-color: rgba(51, 71, 58, 0.92);
+  background: rgba(24, 37, 29, 0.78);
+  box-shadow:
+    0 10px 30px var(--theme-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.app-shell[data-theme] .breadcrumbs {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: rgba(234, 244, 233, 0.44);
+}
+
+.app-shell[data-theme="dark"] .breadcrumbs {
+  background: rgba(38, 59, 45, 0.48);
+}
+
+.app-shell[data-theme] .topbar-right {
+  gap: 7px;
+}
+
+.app-shell[data-theme] .icon-button,
+.app-shell[data-theme] .topbar-profile {
+  border: 1px solid var(--theme-border);
+  background: rgba(255, 255, 255, 0.48);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.app-shell[data-theme="dark"] .icon-button,
+.app-shell[data-theme="dark"] .topbar-profile {
+  background: rgba(24, 37, 29, 0.58);
+}
+
+.app-shell[data-theme] .icon-button:hover,
+.app-shell[data-theme] .topbar-profile:hover {
+  transform: translateY(-2px);
+  border-color: var(--theme-accent);
+  box-shadow: 0 8px 20px var(--theme-shadow);
+}
+
+.app-shell[data-theme] .topbar-divider {
+  height: 28px;
+}
+
+@media (max-width: 800px) {
+  .app-shell[data-theme] .topbar {
+    height: 58px;
+    margin: 8px;
+  }
+}
+
+/* Final readability safeguard */
+.app-shell[data-theme] :is(
+  h1, h2, h3, h4, h5, h6,
+  .welcome-row h1, .subpage-heading h1, .ride-route-line h3,
+  .rail-card-heading h3, .modal-card h2, .safety-feature h2,
+  .impact-large-card > strong, .impact-number-card > strong,
+  .tracked-ride-top h2, .brand, .profile-button b
+) {
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme] :is(
+  p, small, label,
+  .page-subtitle, .subpage-heading > p, .modal-intro,
+  .ride-meta, .ride-route-line span, .seats-left,
+  .routine-points span, .routine-foot span, .tracked-ride-top p,
+  .impact-card > p, .impact-number-card > small,
+  .profile-button small, .map-copy > p, .map-destination span
+) {
+  color: var(--theme-muted) !important;
+}
+
+.app-shell[data-theme] :is(input, textarea, select) {
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme] :is(input, textarea)::placeholder {
+  color: var(--theme-muted) !important;
+  opacity: 0.82;
+}
+
+.app-shell[data-theme="dark"] :is(
+  .text-white, .text-green-100, .text-green-200, .text-green-300,
+  .text-green-400, .text-green-500, .text-emerald-200, .text-emerald-300,
+  .text-emerald-400, .text-blue-300, .text-blue-400
+) {
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-400) {
+  color: #f6b84a !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-red-200, .text-red-300, .text-red-400, .text-pink-300, .text-pink-400) {
+  color: #ff9e94 !important;
+}
+
+/* Glass sidebar and hover interactions */
+.app-shell[data-theme] .sidebar {
+  margin: 12px;
+  inset: 12px auto 12px 12px;
+  width: 222px;
+  height: calc(100vh - 24px);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 18px 48px rgba(32, 75, 53, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  overflow: hidden;
+}
+
+.app-shell[data-theme="dark"] .sidebar {
+  border-color: rgba(51, 71, 58, 0.92);
+  background: rgba(24, 37, 29, 0.72);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.app-shell[data-theme] .topbar,
+.app-shell[data-theme] .main-content {
+  margin-left: 246px;
+}
+
+.app-shell[data-theme] .nav-link {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition:
+    transform 180ms cubic-bezier(.2,.75,.25,1),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.app-shell[data-theme] .nav-link:hover {
+  transform: translateX(5px);
+  border-color: var(--theme-border);
+  background: rgba(234, 244, 233, 0.72);
+  box-shadow:
+    0 8px 20px var(--theme-shadow),
+    inset 3px 0 0 var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] .nav-link:hover {
+  background: rgba(38, 59, 45, 0.82);
+}
+
+.app-shell[data-theme] .nav-active {
+  border-color: var(--theme-accent-soft);
+  background: linear-gradient(90deg, var(--theme-accent-soft), rgba(255, 255, 255, 0.34));
+  box-shadow:
+    0 8px 22px var(--theme-shadow),
+    inset 3px 0 0 var(--theme-accent);
+}
+
+.app-shell[data-theme="dark"] .nav-active {
+  background: linear-gradient(90deg, var(--theme-accent-soft), rgba(24, 37, 29, 0.58));
+}
+
+.app-shell[data-theme] .nav-active svg,
+.app-shell[data-theme] .nav-link:hover svg {
+  transform: scale(1.08);
+  transition: transform 180ms ease;
+}
+
+.app-shell[data-theme] .campus-select,
+.app-shell[data-theme] .profile-button,
+.app-shell[data-theme] .mini-impact {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(221, 231, 221, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.app-shell[data-theme="dark"] .campus-select,
+.app-shell[data-theme="dark"] .profile-button,
+.app-shell[data-theme="dark"] .mini-impact {
+  background: rgba(24, 37, 29, 0.52);
+  border-color: rgba(51, 71, 58, 0.92);
+}
+
+.app-shell[data-theme] .profile-button {
+  border-radius: 10px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.app-shell[data-theme] .profile-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--theme-accent);
+  box-shadow: 0 10px 24px var(--theme-shadow);
+}
+
+.app-shell[data-theme] .brand-mark {
+  box-shadow: 0 8px 20px var(--theme-shadow);
+}
+
+@media (max-width: 800px) {
+  .app-shell[data-theme] .sidebar {
+    margin: 8px;
+    inset: 8px auto 8px 8px;
+    height: calc(100vh - 16px);
+    transform: translateX(calc(-100% - 20px));
+  }
+
+  .app-shell[data-theme] .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .app-shell[data-theme] .topbar,
+  .app-shell[data-theme] .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Global two-mode text contrast for all standalone green-themed screens */
+.app-shell[data-theme="light"] :is(.text-white, .text-green-100, .text-green-200, .text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-blue-200, .text-blue-300, .text-blue-400, .text-amber-100, .text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-400, .text-red-200, .text-red-300, .text-red-400, .text-pink-200, .text-pink-300, .text-pink-400) {
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-white, .text-green-100, .text-green-200, .text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-blue-200, .text-blue-300, .text-blue-400, .text-amber-100, .text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-400, .text-red-200, .text-red-300, .text-red-400, .text-pink-200, .text-pink-300, .text-pink-400) {
+  color: var(--theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-400) {
+  color: #f6b84a !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-red-200, .text-red-300, .text-red-400) {
+  color: #ff9e94 !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-green-300, .text-green-400, .text-green-500, .text-emerald-300, .text-emerald-400) {
+  color: #b8d5bf !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-blue-300, .text-blue-400) {
+  color: #9dc7dd !important;
+}
+
+.app-shell[data-theme="dark"] :is(.text-pink-300, .text-pink-400) {
+  color: #f0b3c6 !important;
+}
+
+/* --- New interactive features: filters, map hubs, driver controls, safety log --- */
+.nav-count-alert {
+  background: #c43b40 !important;
+  color: #fff !important;
+}
+
+.filter-button-active {
+  border-color: var(--theme-accent) !important;
+  color: var(--theme-accent) !important;
+  background: var(--theme-accent-soft) !important;
+}
+
+.filter-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--theme-border);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--theme-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.filter-toggle input {
+  accent-color: var(--theme-accent);
+}
+
+.sort-select {
+  border: 1px solid var(--theme-border);
+  border-radius: 5px;
+  background: var(--theme-surface);
+  color: var(--theme-muted);
+  font-size: 8px;
+  padding: 4px 8px;
+  outline: none;
+}
+
+.sort-select:focus {
+  border-color: var(--theme-accent);
+}
+
+.inline-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--theme-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.map-route-legend .legend-cab {
+  background: #f59e0b;
+}
+
+.map-reset-btn {
+  margin-left: auto;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+  font-size: 7px;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.hub-map-marker span {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  background: #d59a5d;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #203f2555;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.hub-map-marker.hub-has-rides span {
+  width: 18px;
+  height: 18px;
+  background: #287a54;
+}
+
+.hub-map-marker.hub-map-selected span {
+  width: 22px;
+  height: 22px;
+  background: #c43b40;
+  transform: scale(1.1);
+}
+
+.hub-count-badge {
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cab-map-marker {
+  border: 0;
+  background: transparent;
+}
+
+.cab-map-marker span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid #fff;
+  background: #f59e0b;
+  color: #1c1917;
+  font-size: 9px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px #1c191744;
+}
+
+.demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+  font-size: 10px;
+}
+
+.my-rides-section {
+  margin-top: 24px;
+  max-width: 820px;
+}
+
+.request-list {
+  display: grid;
+  gap: 8px;
+}
+
+.request-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--theme-border);
+  border-radius: 9px;
+  background: var(--theme-surface);
+  box-shadow: 0 3px 14px var(--theme-shadow);
+}
+
+.request-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.request-meta {
+  margin: 4px 0 0;
+  font-size: 9px;
+  color: var(--theme-muted);
+}
+
+.request-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.action-accept,
+.action-reject {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.action-accept {
+  background: #287a54;
+  color: #fff;
+}
+
+.action-reject {
+  background: #fff0ef;
+  color: #a92d34;
+  border-color: #e6b6b1;
+}
+
+.ride-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.action-danger {
+  color: #b43c35 !important;
+  border-color: #e5b8b4 !important;
+}
+
+.status-cancelled,
+.status-rejected {
+  background: #f3eceb !important;
+  color: #9e453b !important;
+}
+
+.status-completed {
+  background: #e6eff6 !important;
+  color: #365e7d !important;
+}
+
+.status-sos {
+  background: #bd3b3f !important;
+  color: #fff !important;
+}
+
+.safety-wide-card {
+  grid-column: span 3;
+  padding: 18px;
+  border-radius: 9px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  box-shadow: 0 3px 14px var(--theme-shadow);
+}
+
+.safety-wide-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  margin: 6px 0 12px;
+  color: var(--theme-text);
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.9fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.contact-form input,
+.contact-form select {
+  height: 35px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-raised);
+  color: var(--theme-text);
+  font-size: 10px;
+  outline: none;
+}
+
+.contact-list,
+.safety-log-list {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-item,
+.safety-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-raised);
+}
+
+.contact-item strong {
+  display: block;
+  font-size: 11px;
+  color: var(--theme-text);
+}
+
+.contact-item span {
+  font-size: 9px;
+  color: var(--theme-muted);
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.safety-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.safety-log-item p {
+  margin: 4px 0;
+  font-size: 10px;
+  color: var(--theme-text);
+}
+
+.safety-log-item time,
+.log-source,
+.muted-note {
+  font-size: 9px;
+  color: var(--theme-muted);
+}
+
+.muted-note {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 650px) {
+  .safety-wide-card {
+    grid-column: span 1;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+  .request-card,
+  .contact-item,
+  .safety-log-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
