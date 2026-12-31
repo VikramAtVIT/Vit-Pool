@@ -1,6 +1,6 @@
 # VIT-Pool
 
-VIT-Pool helps VIT Pune students and staff coordinate affordable, trusted shared rides to the Bibwewadi campus. The dashboard includes route matching, OSM pickup hubs, ride requests, live ride coordination, safety check-ins, and pilot impact reporting.
+VIT-Pool helps VIT Pune students and staff coordinate affordable, trusted shared rides to the Bibwewadi & Kondhwa campus. The dashboard includes route matching, OSM pickup hubs, ride requests, live ride coordination, safety check-ins, and pilot impact reporting.
 
 ## Get started
 
